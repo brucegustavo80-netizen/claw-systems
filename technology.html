@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — Claw Systems</title>
+  <meta name="description" content="Claw Systems technology stack — Python, Google Ads API, automation infrastructure, and performance analytics.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>&#x1f9bf;</text></svg>">
+</head>
+<body>
+
+  <div class="scanline-overlay"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">CLAW_SYSTEMS<span class="caret"></span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="technology.html" class="active">Technology</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <span class="section-label">// technology</span>
+      <h1>The Stack</h1>
+      <p>Purpose-built infrastructure for digital advertising at scale.</p>
+    </div>
+  </header>
+
+  <!-- CORE STACK -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label reveal">// core_technologies</span>
+      <h2 class="section-title reveal">What Powers ClawEngine</h2>
+      <p class="section-subtitle reveal">Every component chosen for reliability, performance, and maintainability. No bloat, no unnecessary abstractions.</p>
+
+      <div class="tech-grid">
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f40d;</span>
+          <h4>Python</h4>
+          <p>Core language for all automation, API integrations, and data processing pipelines</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f4e2;</span>
+          <h4>Google Ads API</h4>
+          <p>Campaign management, reporting, and optimization via official API client libraries</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f512;</span>
+          <h4>OAuth 2.0</h4>
+          <p>Secure authentication for all Google API integrations and service accounts</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f4be;</span>
+          <h4>PostgreSQL</h4>
+          <p>Primary data store for campaign data, performance metrics, and system state</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x26a1;</span>
+          <h4>Redis</h4>
+          <p>Caching layer for API responses, rate limiting, and real-time data access</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f433;</span>
+          <h4>Docker</h4>
+          <p>Containerized deployments for consistent environments across development and production</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x2601;&#xfe0f;</span>
+          <h4>Cloud Infrastructure</h4>
+          <p>Scalable compute and storage with automated provisioning and monitoring</p>
+        </div>
+        <div class="tech-item reveal">
+          <span class="icon">&#x1f4c8;</span>
+          <h4>Grafana</h4>
+          <p>Real-time dashboards for system health, campaign performance, and operational metrics</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="section section-alt">
+    <div class="container">
+      <span class="section-label reveal">// architecture</span>
+      <h2 class="section-title reveal">System Architecture</h2>
+
+      <div class="terminal-block reveal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="title">architecture.txt</span>
+        </div>
+        <div class="terminal-body">
+<pre style="margin:0; color: var(--light-green); font-size: 0.82rem; line-height: 1.7;">
+  +-----------------------+
+  |    ClawEngine Core    |
+  |  Campaign Management  |
+  +-----------+-----------+
+              |
+    +---------+---------+
+    |                   |
++---v---+         +-----v-----+
+| Google|         | Analytics |
+|  Ads  |         |  Engine   |
+|  API  |         +-----------+
++---+---+               |
+    |              +-----v-----+
+    |              | Dashboard |
++---v---+         |  &amp; Alerts |
+| Batch |         +-----------+
+| Ops   |
++---+---+
+    |
++---v-----------+
+| Data Pipeline |
+| PostgreSQL    |
+| + Redis Cache |
++---------------+
+</pre>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top: 40px;">
+        <div class="card reveal">
+          <h3>API Layer</h3>
+          <p>The API layer handles all communication with the Google Ads API, including authentication, request batching, rate limiting, and error handling with automatic retries.</p>
+          <ul class="feature-list">
+            <li>OAuth 2.0 token refresh and management</li>
+            <li>Request queuing with configurable rate limits</li>
+            <li>Exponential backoff on transient failures</li>
+            <li>GAQL query builder for flexible reporting</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Automation Engine</h3>
+          <p>Scheduled and event-driven automation that manages campaign operations without manual intervention.</p>
+          <ul class="feature-list">
+            <li>Cron-based campaign health checks</li>
+            <li>Automated bid adjustments based on CPA targets</li>
+            <li>Budget pacing monitors with overspend protection</li>
+            <li>Performance-triggered campaign pausing</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Data Pipeline</h3>
+          <p>Ingestion, transformation, and storage of advertising data for real-time analytics and historical reporting.</p>
+          <ul class="feature-list">
+            <li>Daily API data pulls with incremental updates</li>
+            <li>ETL pipelines for cross-platform normalization</li>
+            <li>Time-series storage for trend analysis</li>
+            <li>Automated data quality checks and alerting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING PRACTICES -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label reveal">// practices</span>
+      <h2 class="section-title reveal">Engineering Practices</h2>
+
+      <div class="values-grid">
+        <div class="value-item reveal reveal-delay-1">
+          <h4>API-First Design</h4>
+          <p>Every operation that can be done through an API is done through an API. Browser automation is a last resort, not a default.</p>
+        </div>
+        <div class="value-item reveal reveal-delay-2">
+          <h4>Idempotent Operations</h4>
+          <p>All automated operations are designed to be safely re-runnable. Network failures and timeouts are expected, not exceptional.</p>
+        </div>
+        <div class="value-item reveal reveal-delay-3">
+          <h4>Comprehensive Logging</h4>
+          <p>Every API call, state change, and decision is logged with full context. When something goes wrong, the audit trail tells the story.</p>
+        </div>
+        <div class="value-item reveal reveal-delay-4">
+          <h4>Graceful Degradation</h4>
+          <p>Systems are designed to degrade gracefully when dependencies fail. Campaigns keep running even if monitoring goes down temporarily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="section section-charcoal">
+    <div class="container">
+      <span class="section-label reveal">// security</span>
+      <h2 class="section-title reveal">Security Posture</h2>
+      <p class="section-subtitle reveal">Protecting credentials, data, and infrastructure is foundational, not an afterthought.</p>
+
+      <div class="card-grid">
+        <div class="card reveal">
+          <h3>Credential Management</h3>
+          <ul class="feature-list">
+            <li>API keys and tokens stored in encrypted vaults</li>
+            <li>No credentials in source code or public repositories</li>
+            <li>Automatic token rotation where supported</li>
+            <li>Principle of least privilege for all service accounts</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Network Security</h3>
+          <ul class="feature-list">
+            <li>All external communication over TLS/HTTPS</li>
+            <li>VPN and private networking between internal services</li>
+            <li>IP allowlisting for critical infrastructure</li>
+            <li>DDoS protection on public-facing endpoints</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Monitoring &amp; Audit</h3>
+          <ul class="feature-list">
+            <li>Real-time alerting on anomalous access patterns</li>
+            <li>Complete audit trail for all API operations</li>
+            <li>Automated vulnerability scanning</li>
+            <li>Incident response procedures documented and tested</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo">CLAW_SYSTEMS</div>
+          <p>Digital advertising technology company headquartered in Singapore. Building intelligent campaign infrastructure.</p>
+        </div>
+        <div>
+          <h5>Platform</h5>
+          <ul class="footer-links">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="mailto:bruce.gustav8080@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Claw Systems Pte. Ltd. All rights reserved.</p>
+        <p>Singapore</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/effects.js"></script>
+</body>
+</html>
